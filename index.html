@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>timeline.akash &mdash; Video Editor Portfolio</title>
   <link rel="icon" href="data:," />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -46,9 +46,12 @@
       background-color: var(--sand);
       color: var(--cobalt);
       font-family: 'Epilogue', ui-sans-serif, system-ui, -apple-system, sans-serif;
-      overflow-x: hidden;
       scroll-behavior: smooth;
       cursor: var(--cursor-cobalt);
+    }
+
+    body.modal-open {
+      overflow: hidden;
     }
 
     #hero-section {
@@ -76,11 +79,6 @@
       transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
     }
 
-    .testimonial-slot:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 18px 34px rgba(4, 21, 69, 0.16);
-    }
-
     .font-okine {
       font-family: 'Okine', 'Epilogue', sans-serif;
     }
@@ -96,21 +94,27 @@
       box-shadow: 0 10px 24px rgba(6, 43, 138, 0.18);
       transition: transform 0.18s ease, background-color 0.18s ease;
     }
-    .btn-cobalt:hover {
-      background: var(--cobalt-deep);
-      transform: translateY(-2px);
-    }
-
-    .reel-slot:hover {
-      z-index: 25;
-    }
 
     .reel-card {
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
     }
-    .reel-card:hover {
-      transform: translateY(-6px) scale(1.025);
-      box-shadow: 0 22px 40px -10px rgba(6, 43, 138, 0.34);
+
+    @media (hover: hover) and (pointer: fine) {
+      .testimonial-slot:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 18px 34px rgba(4, 21, 69, 0.16);
+      }
+      .btn-cobalt:hover {
+        background: var(--cobalt-deep);
+        transform: translateY(-2px);
+      }
+      .reel-slot:hover {
+        z-index: 25;
+      }
+      .reel-card:hover {
+        transform: translateY(-6px) scale(1.025);
+        box-shadow: 0 22px 40px -10px rgba(6, 43, 138, 0.34);
+      }
     }
 
     .cobalt-grid-bg {
@@ -158,7 +162,6 @@
     .pass-card {
       transition: transform 0.42s cubic-bezier(0.22, 1.22, 0.36, 1), box-shadow 0.35s ease, opacity 0.3s ease;
     }
-    .pass-stack:hover .pass-card,
     .pass-stack:focus-within .pass-card {
       opacity: 0.62;
     }
@@ -168,12 +171,22 @@
     .pass-card-wa {
       transform: rotate(2deg) translateY(8px);
     }
-    .pass-stack:hover .pass-card:hover,
     .pass-stack:focus-within .pass-card:focus-visible {
       opacity: 1;
       z-index: 20;
       transform: rotate(0deg) translateY(-10px) scale(1.03);
       box-shadow: 0 30px 56px -12px rgba(4, 15, 52, 0.78);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .pass-stack:hover .pass-card {
+        opacity: 0.62;
+      }
+      .pass-stack:hover .pass-card:hover {
+        opacity: 1;
+        z-index: 20;
+        transform: rotate(0deg) translateY(-10px) scale(1.03);
+        box-shadow: 0 30px 56px -12px rgba(4, 15, 52, 0.78);
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -199,37 +212,22 @@
       will-change: transform, opacity;
       transition: border-color 0.2s ease, box-shadow 0.25s ease;
     }
-    .globe-tile:hover {
-      border-color: var(--sand-light) !important;
-      box-shadow: 0 26px 54px -10px rgba(4, 15, 52, 0.72), 0 0 0 1px rgba(239, 231, 216, 0.45);
-    }
     .globe-tile img {
       transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .globe-tile:hover img {
-      transform: scale(1.04);
+    @media (hover: hover) and (pointer: fine) {
+      .globe-tile:hover {
+        border-color: var(--sand-light) !important;
+        box-shadow: 0 26px 54px -10px rgba(4, 15, 52, 0.72), 0 0 0 1px rgba(239, 231, 216, 0.45);
+      }
+      .globe-tile:hover img {
+        transform: scale(1.04);
+      }
     }
 
-    /* Minimum Desktop Viewport Guard (< 1100px width or < 640px height) */
-    #min-viewport-guard {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background-color: var(--cobalt);
-      background-image:
-        linear-gradient(to right, rgba(230, 219, 199, 0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(230, 219, 199, 0.06) 1px, transparent 1px);
-      background-size: 56px 56px;
-      color: var(--sand-light);
-    }
-    #min-viewport-guard.is-blocked {
-      display: flex;
-    }
-    @media (max-width: 1099px), (max-height: 639px) {
-      #min-viewport-guard {
-        display: flex;
-      }
+    /* Section 2 Height */
+    #craft {
+      height: 860px;
     }
 
     /* FLIP Expand Backdrop + Floating Player Layer */
@@ -356,7 +354,6 @@
       transform: translate(-3px, 3px) scale(0.88);
       transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .work-frame-btn:hover,
     .work-frame-btn:focus-visible {
       --ty: -6px;
       --sc: 1.045;
@@ -364,20 +361,37 @@
       border-color: rgba(239, 231, 216, 0.92);
       box-shadow: 0 24px 42px -10px rgba(4, 15, 52, 0.86), 0 0 22px -4px var(--work-accent-glow, rgba(239, 231, 216, 0.28));
     }
-    .work-frame-btn:hover img,
     .work-frame-btn:focus-visible img {
       transform: scale(1.09);
       filter: contrast(1.06) saturate(1.1) brightness(1.04);
     }
-    .work-frame-btn:hover .work-frame-sheen,
     .work-frame-btn:focus-visible .work-frame-sheen {
       opacity: 1;
     }
-    .work-frame-btn:hover .work-frame-jump,
     .work-frame-btn:focus-visible .work-frame-jump,
     .work-frame-btn.is-active .work-frame-jump {
       opacity: 1;
       transform: translate(0, 0) scale(1);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .work-frame-btn:hover {
+        --ty: -6px;
+        --sc: 1.045;
+        z-index: 6;
+        border-color: rgba(239, 231, 216, 0.92);
+        box-shadow: 0 24px 42px -10px rgba(4, 15, 52, 0.86), 0 0 22px -4px var(--work-accent-glow, rgba(239, 231, 216, 0.28));
+      }
+      .work-frame-btn:hover img {
+        transform: scale(1.09);
+        filter: contrast(1.06) saturate(1.1) brightness(1.04);
+      }
+      .work-frame-btn:hover .work-frame-sheen {
+        opacity: 1;
+      }
+      .work-frame-btn:hover .work-frame-jump {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+      }
     }
     .work-frame-btn.is-active {
       border-color: var(--sand-light);
@@ -484,6 +498,155 @@
         transition-duration: 0.01s !important;
       }
     }
+
+    /* Mobile Popover Menu & Anchor Positioning */
+    #mobile-menu-btn {
+      anchor-name: --mobile-menu-btn;
+    }
+    #mobile-nav-popover:not(:popover-open):not(.\:popover-open) {
+      display: none;
+    }
+    #mobile-nav-popover {
+      position: fixed;
+      inset: auto;
+      margin: 0;
+      inset-block-start: calc(4.25rem + env(safe-area-inset-top));
+      inset-block-start: calc(anchor(--mobile-menu-btn bottom) + 0.5rem);
+      inset-inline-end: max(1rem, env(safe-area-inset-right));
+      inset-inline-end: anchor(--mobile-menu-btn right);
+      width: min(17rem, calc(100dvw - 2rem));
+      padding: 0.5rem;
+      border-radius: 1.25rem;
+      background: rgba(248, 243, 234, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(6, 43, 138, 0.16);
+      box-shadow: 0 24px 48px -12px rgba(4, 21, 69, 0.34);
+      color: var(--cobalt);
+    }
+    #mobile-nav-popover:is(:popover-open, .\:popover-open) {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    #mobile-nav-popover::backdrop {
+      background: rgba(4, 21, 69, 0.28);
+      backdrop-filter: blur(3px);
+    }
+
+    /* Responsive Typography & Mobile/Tablet Adaptations (< 1024px) */
+    .hero-title {
+      font-size: clamp(2.05rem, 1.15rem + 4.4vw, 3.375rem);
+    }
+
+    @media (max-width: 1023px) {
+      #hero-section {
+        height: auto;
+      }
+      #reel-stage {
+        height: clamp(410px, 54dvh, 520px);
+      }
+      #craft {
+        height: clamp(500px, 68dvh, 720px);
+      }
+      #work-modal {
+        align-items: flex-start;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding:
+          max(1rem, env(safe-area-inset-top))
+          max(0.75rem, env(safe-area-inset-right))
+          calc(1.75rem + env(safe-area-inset-bottom))
+          max(0.75rem, env(safe-area-inset-left));
+      }
+      #work-panel {
+        width: 100%;
+        padding-inline: 0.25rem;
+      }
+      #work-player-shell {
+        width: min(68dvw, 270px);
+        height: auto;
+        aspect-ratio: 9 / 16;
+      }
+      #work-frames-grid {
+        width: min(92dvw, 440px);
+        height: auto;
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: auto;
+        gap: 10px;
+      }
+      .work-frame-btn {
+        aspect-ratio: 9 / 16;
+      }
+      #work-palette-rail {
+        width: min(92dvw, 440px);
+        height: auto;
+        flex-direction: column;
+        gap: 10px;
+      }
+      #work-palette-monolith {
+        width: 100%;
+        height: 36px;
+        border-radius: 12px;
+      }
+      #work-palette-callouts {
+        width: 100%;
+        height: auto;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .work-callout-line {
+        display: none;
+      }
+      .work-palette-callout {
+        justify-content: center;
+        padding: 8px 10px;
+        min-height: 44px;
+        border-radius: 10px;
+        border: 1px solid rgba(239, 231, 216, 0.16);
+        background: rgba(4, 21, 69, 0.62);
+      }
+      .work-palette-callout.is-hot .work-callout-badge,
+      .work-palette-callout:focus-visible .work-callout-badge,
+      .work-palette-callout[data-copied] .work-callout-badge {
+        transform: none;
+      }
+    }
+
+    @media (max-width: 639px) {
+      #reel-stage {
+        height: clamp(340px, 50dvh, 456px);
+      }
+      #craft {
+        height: clamp(470px, 64dvh, 580px);
+      }
+      .pass-card-ig,
+      .pass-card-wa {
+        transform: none;
+      }
+    }
+
+    @media (pointer: coarse) {
+      #mobile-menu-btn,
+      #mobile-nav-popover a,
+      header .btn-cobalt,
+      #flip-close,
+      #work-close,
+      .work-nav-btn,
+      .work-palette-callout,
+      .contact-tier-pill,
+      .btn-sand-cta,
+      #pricing-bento a,
+      #workflow-steps > div,
+      footer a {
+        min-height: 44px;
+      }
+      #flip-close,
+      .work-nav-btn {
+        min-width: 44px;
+      }
+    }
   </style>
 </head>
 <body class="antialiased">
@@ -491,13 +654,13 @@
   <!-- ========================================================= -->
   <!-- SECTION 1: HERO (Warm Sand #E6DBC7)                       -->
   <!-- ========================================================= -->
-  <div id="hero-section" class="relative h-[890px] flex flex-col justify-between overflow-hidden">
+  <div id="hero-section" class="relative lg:h-[890px] flex flex-col justify-between overflow-hidden">
 
     <!-- Minimal Header -->
-    <header class="w-full max-w-[1340px] mx-auto px-10 pt-5 pb-1 flex items-center justify-between gap-4 relative z-40">
-      <a href="#" class="font-extrabold text-lg tracking-tight">timeline.akash</a>
+    <header class="w-full max-w-[1340px] mx-auto px-4 sm:px-6 lg:px-10 pt-4 sm:pt-5 pb-1 flex items-center justify-between gap-2 sm:gap-4 relative z-40">
+      <a href="#" class="font-extrabold text-base sm:text-lg tracking-tight shrink-0">timeline.akash</a>
 
-      <nav class="flex items-center gap-1 px-2 py-1 rounded-full border text-xs font-medium" style="background: rgba(239, 231, 216, 0.55); border-color: rgba(6, 43, 138, 0.12);">
+      <nav class="hidden lg:flex items-center gap-1 px-2 py-1 rounded-full border text-xs font-medium" style="background: rgba(239, 231, 216, 0.55); border-color: rgba(6, 43, 138, 0.12);">
         <a href="#reel-stage" class="px-3.5 py-1.5 rounded-full font-semibold border-b-2" style="background: rgba(248, 243, 234, 0.92); border-color: var(--cobalt);">Selected Cuts</a>
         <a href="#craft" class="px-3.5 py-1.5 rounded-full opacity-75 hover:opacity-100">My Works</a>
         <a href="#workflow" class="px-3.5 py-1.5 rounded-full opacity-75 hover:opacity-100">Steps &amp; Pricing</a>
@@ -505,25 +668,39 @@
         <a href="#contact" class="px-3.5 py-1.5 rounded-full opacity-75 hover:opacity-100">Contact</a>
       </nav>
 
-      <a href="#contact" class="btn-cobalt px-4 py-2 rounded-full text-xs font-semibold inline-flex items-center gap-1.5">
-        <span>Get in touch</span>
-        <span>&#8599;</span>
-      </a>
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="#contact" class="btn-cobalt px-3.5 sm:px-4 py-2 rounded-full text-xs font-semibold inline-flex items-center gap-1.5">
+          <span>Get in touch</span>
+          <span>&#8599;</span>
+        </a>
+        <button id="mobile-menu-btn" type="button" popovertarget="mobile-nav-popover" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-popover" class="lg:hidden px-3.5 py-2 rounded-full border text-xs font-semibold inline-flex items-center justify-center gap-1.5" style="background: rgba(248, 243, 234, 0.92); color: var(--cobalt); border-color: rgba(6, 43, 138, 0.22);">
+          <span>Menu</span>
+          <span aria-hidden="true">&#9776;</span>
+        </button>
+      </div>
+
+      <nav id="mobile-nav-popover" popover="auto" aria-label="Mobile Navigation" class="lg:hidden">
+        <a href="#reel-stage" class="px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center justify-between hover:bg-[#062B8A]/10"><span>Selected Cuts</span><span class="font-mono-tech text-[11px] opacity-60">01</span></a>
+        <a href="#craft" class="px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center justify-between hover:bg-[#062B8A]/10"><span>My Works</span><span class="font-mono-tech text-[11px] opacity-60">02</span></a>
+        <a href="#workflow" class="px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center justify-between hover:bg-[#062B8A]/10"><span>Steps &amp; Pricing</span><span class="font-mono-tech text-[11px] opacity-60">03</span></a>
+        <a href="#testimonials" class="px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center justify-between hover:bg-[#062B8A]/10"><span>Testimonials</span><span class="font-mono-tech text-[11px] opacity-60">04</span></a>
+        <a href="#contact" class="px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center justify-between hover:bg-[#062B8A]/10"><span>Contact</span><span class="font-mono-tech text-[11px] opacity-60">05</span></a>
+      </nav>
     </header>
 
     <!-- Single-Line Okine Bold Headline + Single-Line Subtext -->
-    <div class="relative z-30 text-center max-w-[1180px] mx-auto px-6 pt-5 space-y-2.5">
-      <h1 class="font-okine text-[54px] font-bold tracking-[-0.025em] leading-[1.02] whitespace-nowrap">
+    <div class="relative z-30 text-center max-w-[1180px] mx-auto px-4 sm:px-6 pt-4 sm:pt-5 space-y-2 sm:space-y-2.5">
+      <h1 class="hero-title font-okine font-bold tracking-[-0.025em] leading-[1.02] lg:whitespace-nowrap">
         Reels built to stop the scroll.
       </h1>
 
-      <p class="text-[15px] leading-normal whitespace-nowrap" style="color: var(--cobalt-muted);">
+      <p class="hero-sub text-[13.5px] sm:text-[14.5px] lg:text-[15px] leading-normal max-w-[330px] sm:max-w-xl lg:max-w-none mx-auto lg:whitespace-nowrap" style="color: var(--cobalt-muted);">
         Short-form cuts, pacing &amp; sound design crafted for Instagram retention.
       </p>
     </div>
 
     <!-- Hero Stage: Horizontal Live Reels Behind Untouched Full Hoodie Portrait -->
-    <section id="reel-stage" class="relative w-full h-[670px] flex items-end justify-center">
+    <section id="reel-stage" class="relative w-full lg:h-[670px] flex items-end justify-center">
 
       <!-- LAYER 1 (BEHIND PORTRAIT, z-10): Continuous Seamless Infinite Reel Row (No CSS mask to prevent compositor slice bug & hover shadow clip) -->
       <div id="marquee-wrapper" class="absolute inset-x-0 z-10" style="top: 91px;">
@@ -547,7 +724,7 @@
   <!-- SECTION 2: GRIFLAN-INSPIRED CURVED GLOBE OF SELECTED WORKS -->
   <!-- Full-bleed Cobalt Spatial Showcase (Pure Selected Videos) -->
   <!-- ========================================================= -->
-  <section id="craft" class="globe-stage relative z-30 w-full border-t overflow-hidden" style="height: 860px; color: var(--sand-light); border-color: rgba(230, 219, 199, 0.16);">
+  <section id="craft" class="globe-stage relative z-30 w-full border-t overflow-hidden" style="color: var(--sand-light); border-color: rgba(230, 219, 199, 0.16);">
 
     <!-- Real-time 3D Sphere-Projected Grid & Proximity Glow -->
     <canvas id="globe-grid-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
@@ -559,64 +736,41 @@
     <div class="absolute inset-x-0 top-0 h-28 pointer-events-none z-20" style="background: linear-gradient(to bottom, rgba(4, 24, 82, 0.72) 0%, transparent 100%);"></div>
     <div class="absolute inset-x-0 bottom-0 h-32 pointer-events-none z-20" style="background: linear-gradient(to top, rgba(4, 24, 82, 0.78) 0%, transparent 100%);"></div>
 
-    <div class="relative z-30 max-w-[1340px] mx-auto px-10 pt-7 flex items-center justify-between pointer-events-none font-mono-tech text-[11px] tracking-wider uppercase">
-      <div class="flex items-center gap-3">
+    <div class="relative z-30 max-w-[1340px] mx-auto px-4 sm:px-6 lg:px-10 pt-5 lg:pt-7 flex items-center justify-between gap-3 pointer-events-none font-mono-tech text-[10.5px] sm:text-[11px] tracking-wider uppercase">
+      <div class="flex items-center gap-2 sm:gap-3">
         <span class="opacity-90 font-semibold">My Works</span>
         <span class="opacity-45">//</span>
         <span id="works-count-hud" class="opacity-65">10 Featured Reels</span>
       </div>
-      <div id="globe-coords" class="opacity-70">-00.00 &middot; +00.00</div>
+      <div id="globe-coords" class="opacity-70 shrink-0">-00.00 &middot; +00.00</div>
     </div>
   </section>
-
-  <!-- MINIMUM DESKTOP VIEWPORT GUARD (< 1100 x 640) -->
-  <div id="min-viewport-guard" class="flex-col items-center justify-center p-8 text-center">
-    <div class="max-w-md space-y-5 p-8 rounded-3xl border" style="background: rgba(4, 21, 69, 0.88); border-color: rgba(239, 231, 216, 0.24);">
-      <div class="w-12 h-12 mx-auto rounded-2xl flex items-center justify-center border" style="background: rgba(239, 231, 216, 0.1); border-color: rgba(239, 231, 216, 0.28);">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#EFE7D8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="15 3 21 3 21 9"></polyline>
-          <polyline points="9 21 3 21 3 15"></polyline>
-          <line x1="21" y1="3" x2="14" y2="10"></line>
-          <line x1="3" y1="21" x2="10" y2="14"></line>
-        </svg>
-      </div>
-      <div class="space-y-2">
-        <h2 class="font-okine text-3xl font-bold tracking-tight">Expand window to view.</h2>
-        <p class="text-sm leading-relaxed opacity-85">
-          This portfolio showcase is designed for desktop screens and needs a little more room to breathe. Please maximize your browser window or switch to a desktop display.
-        </p>
-      </div>
-      <div id="guard-dims" class="inline-block px-4 py-1.5 rounded-full font-mono-tech text-xs border" style="background: rgba(239, 231, 216, 0.09); border-color: rgba(239, 231, 216, 0.24);">
-        Current: -- &middot; Min: 1100 &times; 640
-      </div>
-    </div>
-  </div>
 
   <!-- ========================================================= -->
   <!-- SECTION 3: PROCESS & PRICING (Finalized Bento Variation C)-->
   <!-- ========================================================= -->
-  <section id="workflow" class="relative py-12 border-t" style="background: var(--sand); color: var(--cobalt); border-color: var(--cobalt-line);">
-    <div class="max-w-[1220px] mx-auto px-10 space-y-6">
+  <section id="workflow" class="relative py-10 lg:py-12 border-t" style="background: var(--sand); color: var(--cobalt); border-color: var(--cobalt-line);">
+    <div class="max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-10 space-y-6">
 
       <!-- Top Bar: Title Left + 3 Connected Step Pills Right -->
-      <div class="flex items-center justify-between gap-6 pb-5 border-b" style="border-color: var(--cobalt-line);">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 lg:gap-6 pb-5 border-b" style="border-color: var(--cobalt-line);">
         <div>
           <span class="font-mono-tech text-[11px] uppercase tracking-wider opacity-70 block">How It Works &amp; Rates // timeline.akash</span>
-          <h2 class="font-okine text-[36px] font-bold tracking-[-0.025em] leading-[1.06] mt-0.5">Simple 3-step pipeline.</h2>
+          <h2 class="font-okine text-[28px] sm:text-[32px] lg:text-[36px] font-bold tracking-[-0.025em] leading-[1.06] mt-0.5">Simple 3-step pipeline.</h2>
         </div>
 
-        <div id="workflow-steps" class="flex items-center gap-2.5">
-          <div class="px-4 py-2.5 rounded-xl border flex items-center gap-2.5" style="background: var(--sand-light); border-color: var(--cobalt-line);">
+        <div id="workflow-steps" class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+          <div class="px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl border flex items-center gap-2 sm:gap-2.5" style="background: var(--sand-light); border-color: var(--cobalt-line);">
             <span class="font-mono-tech text-[11px] font-bold">01</span>
             <span class="text-xs font-semibold">Send Clips</span>
           </div>
-          <span class="font-mono-tech text-xs opacity-50">&rarr;</span>
-          <div class="px-4 py-2.5 rounded-xl border flex items-center gap-2.5" style="background: var(--sand-light); border-color: var(--cobalt-line);">
+          <span class="hidden sm:inline font-mono-tech text-xs opacity-50">&rarr;</span>
+          <div class="px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl border flex items-center gap-2 sm:gap-2.5" style="background: var(--sand-light); border-color: var(--cobalt-line);">
             <span class="font-mono-tech text-[11px] font-bold">02</span>
             <span class="text-xs font-semibold">48h Edit &amp; SFX</span>
           </div>
-          <span class="font-mono-tech text-xs opacity-50">&rarr;</span>
-          <div class="px-4 py-2.5 rounded-xl border flex items-center gap-2.5" style="background: var(--sand-light); border-color: var(--cobalt-line);">
+          <span class="hidden sm:inline font-mono-tech text-xs opacity-50">&rarr;</span>
+          <div class="px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl border flex items-center gap-2 sm:gap-2.5" style="background: var(--sand-light); border-color: var(--cobalt-line);">
             <span class="font-mono-tech text-[11px] font-bold">03</span>
             <span class="text-xs font-semibold">Revise &amp; Post</span>
           </div>
@@ -624,18 +778,18 @@
       </div>
 
       <!-- Asymmetric 5 + 7 Bento Pricing Composition (1st Tier Single Reel Featured Left) -->
-      <div id="pricing-bento" class="grid grid-cols-12 gap-5 items-stretch">
+      <div id="pricing-bento" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
         <!-- Left Spotlight Tier: Single Reel -->
-        <div class="pricing-card-cobalt col-span-5 cobalt-grid-bg rounded-2xl border p-7 flex flex-col justify-between gap-6 shadow-2xl transition-transform duration-200 hover:-translate-y-1" style="color: var(--sand-light); border-color: #041545; box-shadow: 0 24px 48px -14px rgba(6, 43, 138, 0.36);">
+        <div class="pricing-card-cobalt lg:col-span-5 cobalt-grid-bg rounded-2xl border p-6 sm:p-7 flex flex-col justify-between gap-6 shadow-2xl transition-transform duration-200 lg:hover:-translate-y-1" style="color: var(--sand-light); border-color: #041545; box-shadow: 0 24px 48px -14px rgba(6, 43, 138, 0.36);">
           <div class="space-y-4">
             <div>
-              <h3 class="font-okine text-3xl font-bold tracking-tight">Single Reel</h3>
+              <h3 class="font-okine text-2xl sm:text-3xl font-bold tracking-tight">Single Reel</h3>
               <p class="text-[13px] opacity-80 mt-1.5 leading-relaxed">
                 Standalone custom Reel crafted with retention pacing, kinetic visuals, and layered sound design.
               </p>
             </div>
             <div class="pt-4 border-t flex items-baseline gap-2" style="border-color: rgba(239, 231, 216, 0.18);">
-              <span class="font-okine text-[46px] font-bold tracking-tight leading-none">$49</span>
+              <span class="font-okine text-[40px] sm:text-[46px] font-bold tracking-tight leading-none">$49</span>
               <span class="font-mono-tech text-xs opacity-75">/ reel</span>
             </div>
             <ul class="space-y-2.5 text-[13px] pt-1">
@@ -657,46 +811,46 @@
               </li>
             </ul>
           </div>
-          <a href="#contact" data-book-tier="Single Reel ($49)" class="btn-sand-cta w-full py-3 rounded-full text-xs font-semibold text-center transition-opacity duration-150 hover:opacity-95" style="background: var(--sand-light); color: var(--cobalt);">
+          <a href="#contact" data-book-tier="Single Reel ($49)" class="btn-sand-cta w-full py-3 rounded-full text-xs font-semibold inline-flex items-center justify-center transition-opacity duration-150 hover:opacity-95" style="background: var(--sand-light); color: var(--cobalt);">
             Book Single Reel &#8599;
           </a>
         </div>
 
         <!-- Right Stacked Horizontal Ticket Rows (Growth 4-Pack + 12-Reel Retainer) -->
-        <div class="col-span-7 flex flex-col justify-between gap-5">
+        <div class="lg:col-span-7 flex flex-col justify-between gap-5">
           <!-- Ticket 1: Growth 4-Pack -->
-          <div class="flex-1 rounded-2xl border p-6 flex items-center justify-between gap-6 transition-transform duration-200 hover:-translate-y-0.5" style="background: var(--sand-light); border-color: rgba(6, 43, 138, 0.18);">
-            <div class="space-y-2 max-w-[360px]">
+          <div class="flex-1 rounded-2xl border p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5 sm:gap-6 transition-transform duration-200 lg:hover:-translate-y-0.5" style="background: var(--sand-light); border-color: rgba(6, 43, 138, 0.18);">
+            <div class="space-y-2 sm:max-w-[360px]">
               <h3 class="font-okine text-2xl font-bold tracking-tight">Growth 4-Pack</h3>
               <p class="text-[12.5px] leading-snug" style="color: var(--cobalt-muted);">
                 4 high-retention Instagram Reels built for consistent weekly uploads, motion overlays, and 2 revision passes per cut.
               </p>
             </div>
-            <div class="flex flex-col items-end justify-between gap-3 flex-shrink-0 pl-6 border-l" style="border-color: rgba(6, 43, 138, 0.14);">
-              <div class="text-right">
-                <div class="font-okine text-[36px] font-bold leading-none">$179</div>
+            <div class="flex flex-row sm:flex-col items-center sm:items-end justify-between gap-3 flex-shrink-0 pt-4 sm:pt-0 border-t sm:border-t-0 sm:pl-6 sm:border-l" style="border-color: rgba(6, 43, 138, 0.14);">
+              <div class="text-left sm:text-right">
+                <div class="font-okine text-[32px] sm:text-[36px] font-bold leading-none">$179</div>
                 <span class="font-mono-tech text-[11px] opacity-65">/ 4 reels</span>
               </div>
-              <a href="#contact" data-book-tier="Growth 4-Pack ($179)" class="px-5 py-2 rounded-full border text-xs font-semibold transition-colors duration-150 hover:bg-[#062B8A] hover:text-[#EFE7D8]" style="border-color: var(--cobalt);">
+              <a href="#contact" data-book-tier="Growth 4-Pack ($179)" class="px-5 py-2.5 sm:py-2 rounded-full border text-xs font-semibold inline-flex items-center justify-center transition-colors duration-150 hover:bg-[#062B8A] hover:text-[#EFE7D8]" style="border-color: var(--cobalt);">
                 Book 4-Pack &#8599;
               </a>
             </div>
           </div>
 
           <!-- Ticket 2: 12-Reel Retainer -->
-          <div class="flex-1 rounded-2xl border p-6 flex items-center justify-between gap-6 transition-transform duration-200 hover:-translate-y-0.5" style="background: var(--sand-surface); border-color: rgba(6, 43, 138, 0.20);">
-            <div class="space-y-2 max-w-[360px]">
+          <div class="flex-1 rounded-2xl border p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5 sm:gap-6 transition-transform duration-200 lg:hover:-translate-y-0.5" style="background: var(--sand-surface); border-color: rgba(6, 43, 138, 0.20);">
+            <div class="space-y-2 sm:max-w-[360px]">
               <h3 class="font-okine text-2xl font-bold tracking-tight">12-Reel Retainer</h3>
               <p class="text-[12.5px] leading-snug" style="color: var(--cobalt-muted);">
                 Dedicated monthly pipeline, bespoke motion system, custom 9:16 thumbnails, and priority async chat.
               </p>
             </div>
-            <div class="flex flex-col items-end justify-between gap-3 flex-shrink-0 pl-6 border-l" style="border-color: rgba(6, 43, 138, 0.16);">
-              <div class="text-right">
-                <div class="font-okine text-[36px] font-bold leading-none">$499</div>
+            <div class="flex flex-row sm:flex-col items-center sm:items-end justify-between gap-3 flex-shrink-0 pt-4 sm:pt-0 border-t sm:border-t-0 sm:pl-6 sm:border-l" style="border-color: rgba(6, 43, 138, 0.16);">
+              <div class="text-left sm:text-right">
+                <div class="font-okine text-[32px] sm:text-[36px] font-bold leading-none">$499</div>
                 <span class="font-mono-tech text-[11px] opacity-70">/ 12 reels</span>
               </div>
-              <a href="#contact" data-book-tier="12-Reel Retainer ($499)" class="btn-cobalt px-5 py-2 rounded-full text-xs font-semibold">
+              <a href="#contact" data-book-tier="12-Reel Retainer ($499)" class="btn-cobalt px-5 py-2.5 sm:py-2 rounded-full text-xs font-semibold inline-flex items-center justify-center">
                 Apply Monthly &#8599;
               </a>
             </div>
@@ -710,18 +864,18 @@
   <!-- ========================================================= -->
   <!-- SECTION 4A: TESTIMONIALS CAROUSEL (Deep Sand Surface #DDD0B9) -->
   <!-- ========================================================= -->
-  <section id="testimonials" class="relative py-12 border-t overflow-hidden" style="background-color: var(--sand-surface); border-color: rgba(6, 43, 138, 0.16); color: var(--cobalt);">
-    <div class="max-w-[1260px] mx-auto px-10 pb-6 flex items-end justify-between gap-6 border-b" style="border-color: rgba(6, 43, 138, 0.14);">
+  <section id="testimonials" class="relative py-10 lg:py-12 border-t overflow-hidden" style="background-color: var(--sand-surface); border-color: rgba(6, 43, 138, 0.16); color: var(--cobalt);">
+    <div class="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-10 pb-5 sm:pb-6 flex flex-col md:flex-row md:items-end justify-between gap-2 md:gap-6 border-b" style="border-color: rgba(6, 43, 138, 0.14);">
       <div>
         <span class="font-mono-tech text-[11px] uppercase tracking-wider opacity-70 block">Client Feedback // Milestones &amp; Replies</span>
-        <h2 class="font-okine text-[36px] font-bold tracking-tight leading-none mt-1">Words from the timeline.</h2>
+        <h2 class="font-okine text-[28px] sm:text-[32px] lg:text-[36px] font-bold tracking-tight leading-none mt-1">Words from the timeline.</h2>
       </div>
-      <span class="font-mono-tech text-[11px] uppercase tracking-wider opacity-70">
-        Roarzen Office &bull; Thulir Chat &bull; Sample Slots &bull; Hover to pause
+      <span class="font-mono-tech text-[10.5px] sm:text-[11px] uppercase tracking-wider opacity-70">
+        Roarzen Office &bull; Thulir Chat &bull; Sample Slots<span class="hidden lg:inline"> &bull; Hover to pause</span>
       </span>
     </div>
 
-    <div id="testimonial-marquee-wrapper" class="relative w-full overflow-hidden py-6">
+    <div id="testimonial-marquee-wrapper" class="relative w-full overflow-hidden py-5 sm:py-6">
       <div id="testimonial-marquee-track" class="relative w-full" style="height: 224px;"></div>
     </div>
   </section>
@@ -729,23 +883,23 @@
   <!-- ========================================================= -->
   <!-- SECTION 4B: CONTACT FINALE — CONCEPT D (Midnight Cobalt #041545) -->
   <!-- ========================================================= -->
-  <section id="contact" class="midnight-stage relative py-14 px-10 border-t overflow-hidden" style="color: var(--sand-light); border-color: rgba(239, 231, 216, 0.22);">
-    <div class="max-w-[1180px] mx-auto space-y-12">
+  <section id="contact" class="midnight-stage relative py-12 lg:py-14 px-4 sm:px-6 lg:px-10 border-t overflow-hidden" style="color: var(--sand-light); border-color: rgba(239, 231, 216, 0.22);">
+    <div class="max-w-[1180px] mx-auto space-y-10 sm:space-y-12">
 
-      <div id="contact-stage" class="grid grid-cols-12 gap-10 items-center pt-2">
+      <div id="contact-stage" class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center pt-1 sm:pt-2">
         <!-- Left Editorial Copy + Package Pill Selector -->
-        <div class="col-span-6 space-y-6">
+        <div class="lg:col-span-6 space-y-5 sm:space-y-6">
           <div class="space-y-3">
             <span class="font-mono-tech text-[11px] uppercase tracking-wider opacity-65 block">Direct Line // timeline.akash</span>
-            <h2 class="font-okine text-[54px] font-bold tracking-[-0.025em] leading-[1.01]">
+            <h2 class="font-okine text-[36px] sm:text-[46px] lg:text-[54px] font-bold tracking-[-0.025em] leading-[1.01]">
               One message away.
             </h2>
-            <p class="text-[15px] opacity-80 max-w-md leading-relaxed">
+            <p class="text-[14px] sm:text-[15px] opacity-80 max-w-md leading-relaxed">
               Pick your cut package once, then tap either pass to open a direct conversation.
             </p>
           </div>
 
-          <div id="contact-tier-bar" role="group" aria-label="Select cut package" class="inline-flex items-center gap-1.5 p-1.5 rounded-full border" style="background: rgba(4, 21, 69, 0.72); border-color: rgba(239, 231, 216, 0.2);">
+          <div id="contact-tier-bar" role="group" aria-label="Select cut package" class="inline-flex flex-wrap items-center gap-1.5 sm:gap-1.5 p-1.5 rounded-full border max-w-full" style="background: rgba(4, 21, 69, 0.72); border-color: rgba(239, 231, 216, 0.2);">
             <button type="button" data-tier="Single Reel ($49)" aria-pressed="true" class="contact-tier-pill on-sand px-4 py-1.5 rounded-full text-xs font-semibold transition-all" style="background: var(--sand-light); color: var(--cobalt);">Single</button>
             <button type="button" data-tier="Growth 4-Pack ($179)" aria-pressed="false" class="contact-tier-pill px-4 py-1.5 rounded-full text-xs font-semibold opacity-75 hover:opacity-100" style="color: var(--sand-light);">4-Pack</button>
             <button type="button" data-tier="12-Reel Retainer ($499)" aria-pressed="false" class="contact-tier-pill px-4 py-1.5 rounded-full text-xs font-semibold opacity-75 hover:opacity-100" style="color: var(--sand-light);">Monthly</button>
@@ -753,25 +907,25 @@
         </div>
 
         <!-- Right Staggered Interactive Tilt Pass Stack (IG DM + WhatsApp Only) -->
-        <div id="contact-passes" class="col-span-6 pass-stack grid grid-cols-2 gap-4 items-center py-4">
-          <a id="contact-ig-link" href="https://instagram.com/timeline.akash" target="_blank" rel="noreferrer" class="pass-card pass-card-ig on-sand rounded-2xl p-6 h-[228px] flex flex-col justify-between shadow-2xl" style="background: var(--sand-light); color: var(--cobalt);">
+        <div id="contact-passes" class="lg:col-span-6 pass-stack grid grid-cols-1 sm:grid-cols-2 gap-4 items-center py-2 sm:py-4">
+          <a id="contact-ig-link" href="https://instagram.com/timeline.akash" target="_blank" rel="noreferrer" class="pass-card pass-card-ig on-sand rounded-2xl p-6 h-[188px] sm:h-[228px] flex flex-col justify-between shadow-2xl" style="background: var(--sand-light); color: var(--cobalt);">
             <div class="flex items-center justify-between font-mono-tech text-[10.5px] uppercase tracking-wider opacity-70">
               <span>01 // IG DM</span>
               <span>Fastest</span>
             </div>
             <div>
-              <div class="font-okine text-[30px] font-bold leading-none">Instagram</div>
+              <div class="font-okine text-[26px] sm:text-[30px] font-bold leading-none">Instagram</div>
               <div class="text-xs font-semibold opacity-75 mt-2">@timeline.akash &#8599;</div>
             </div>
           </a>
 
-          <a id="contact-wa-link" href="https://wa.me/?text=Hey%20Akash%2C%20looking%20to%20book%20Single%20Reel%20(%2449)" target="_blank" rel="noreferrer" class="pass-card pass-card-wa rounded-2xl border p-6 h-[228px] flex flex-col justify-between shadow-2xl" style="background: var(--cobalt); color: var(--sand-light); border-color: rgba(239, 231, 216, 0.28);">
+          <a id="contact-wa-link" href="https://wa.me/?text=Hey%20Akash%2C%20looking%20to%20book%20Single%20Reel%20(%2449)" target="_blank" rel="noreferrer" class="pass-card pass-card-wa rounded-2xl border p-6 h-[188px] sm:h-[228px] flex flex-col justify-between shadow-2xl" style="background: var(--cobalt); color: var(--sand-light); border-color: rgba(239, 231, 216, 0.28);">
             <div class="flex items-center justify-between font-mono-tech text-[10.5px] uppercase tracking-wider opacity-75">
               <span>02 // WhatsApp</span>
               <span>Direct</span>
             </div>
             <div>
-              <div class="font-okine text-[30px] font-bold leading-none">WhatsApp</div>
+              <div class="font-okine text-[26px] sm:text-[30px] font-bold leading-none">WhatsApp</div>
               <div id="contact-wa-sub" class="text-xs opacity-80 mt-2">Single Reel ($49) &#8599;</div>
             </div>
           </a>
@@ -779,19 +933,19 @@
       </div>
 
       <!-- Outer Closing Footer Line -->
-      <footer class="w-full pt-6 border-t flex items-center justify-between gap-4 text-xs opacity-90" style="border-color: rgba(239, 231, 216, 0.14);">
-        <div class="flex items-center gap-3">
+      <footer class="w-full pt-6 pb-[env(safe-area-inset-bottom)] border-t flex flex-col sm:flex-row sm:flex-wrap lg:flex-nowrap sm:items-center justify-between gap-4 text-xs opacity-90" style="border-color: rgba(239, 231, 216, 0.14);">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 lg:order-1">
           <span class="font-bold">timeline.akash</span>
           <span class="opacity-40">&bull;</span>
           <span class="font-mono-tech text-[11px] opacity-65">Starter rates &amp; marked sample slots shown</span>
         </div>
-        <div class="flex items-center gap-6 font-mono-tech text-[11px] uppercase tracking-wider opacity-75">
-          <a href="#reel-stage" class="hover:opacity-100">Selected Cuts</a>
-          <a href="#craft" class="hover:opacity-100">My Works</a>
-          <a href="#workflow" class="hover:opacity-100">Steps &amp; Pricing</a>
-          <a href="#testimonials" class="hover:opacity-100">Testimonials</a>
+        <div class="flex flex-wrap items-center gap-x-5 lg:gap-x-6 gap-y-2 font-mono-tech text-[11px] uppercase tracking-wider opacity-75 sm:order-3 sm:basis-full lg:order-2 lg:basis-auto">
+          <a href="#reel-stage" class="inline-flex items-center whitespace-nowrap hover:opacity-100">Selected Cuts</a>
+          <a href="#craft" class="inline-flex items-center whitespace-nowrap hover:opacity-100">My Works</a>
+          <a href="#workflow" class="inline-flex items-center whitespace-nowrap hover:opacity-100">Steps &amp; Pricing</a>
+          <a href="#testimonials" class="inline-flex items-center whitespace-nowrap hover:opacity-100">Testimonials</a>
         </div>
-        <a href="#hero-section" class="font-mono-tech text-[11px] uppercase tracking-wider opacity-80 hover:opacity-100">Back to top &#8593;</a>
+        <a href="#hero-section" class="inline-flex items-center whitespace-nowrap font-mono-tech text-[11px] uppercase tracking-wider opacity-80 hover:opacity-100 self-start sm:self-auto sm:order-2 lg:order-3">Back to top &#8593;</a>
       </footer>
 
     </div>
@@ -800,8 +954,8 @@
   <!-- FLIP EXPAND OVERLAY (Hero Carousel) -->
   <div id="flip-backdrop"></div>
   <div id="flip-player" role="dialog" aria-modal="true" aria-label="Reel video player">
-    <video id="flip-video" class="w-full h-full object-cover" playsinline controls></video>
-    <div id="flip-yt-wrap" class="w-full h-full hidden relative bg-[#041545]"></div>
+    <video id="flip-video" class="absolute inset-0 w-full h-full object-cover" playsinline controls></video>
+    <div id="flip-yt-wrap" class="absolute inset-0 w-full h-full hidden bg-[#041545]"></div>
     <a id="flip-yt-badge" href="#" target="_blank" rel="noreferrer" class="hidden absolute z-20 left-3.5 bottom-14 px-2.5 py-1 rounded-full font-mono-tech text-[10px] border transition-opacity hover:opacity-100 opacity-90" style="background: rgba(4, 21, 69, 0.88); color: var(--sand-light); border-color: rgba(239, 231, 216, 0.28);">Watch full video on YouTube &#8599;</a>
     <div id="flip-controls" class="absolute z-20 top-3.5 left-3.5 right-3.5 flex items-center justify-between pointer-events-none">
       <span id="flip-title" class="px-3 py-1 rounded-full text-xs font-semibold pointer-events-auto" style="background: rgba(230, 219, 199, 0.92); color: var(--cobalt);"></span>
@@ -813,21 +967,25 @@
 
   <!-- SECTION 2 EXPANDED WORK SHOWCASE MODAL (Left Video + Center 2x3 Grid + Right Scene Palette) -->
   <div id="work-modal" role="dialog" aria-modal="true" aria-label="Work breakdown showcase">
-    <div id="work-panel" class="max-w-[1080px] mx-auto px-6 flex flex-col gap-5">
-      <div class="flex items-center justify-between gap-4">
-        <div class="overflow-hidden">
-          <h3 id="work-title" class="font-okine text-2xl font-bold tracking-tight" style="color: var(--sand-light);"></h3>
+    <div id="work-panel" class="max-w-[1080px] mx-auto px-2 sm:px-6 flex flex-col gap-4 lg:gap-5">
+      <div class="flex items-center justify-between gap-3 sm:gap-4">
+        <div class="overflow-hidden min-w-0">
+          <h3 id="work-title" class="font-okine text-xl sm:text-2xl font-bold tracking-tight truncate" style="color: var(--sand-light);"></h3>
         </div>
-        <button id="work-close" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-semibold inline-flex items-center gap-1.5 border" style="background: rgba(239, 231, 216, 0.94); color: var(--cobalt); border-color: rgba(239, 231, 216, 0.4);" aria-label="Close breakdown">
-          <span>Close</span>
-          <span>&#10005;</span>
-        </button>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="work-prev" type="button" class="work-nav-btn lg:hidden w-11 h-11 rounded-full flex items-center justify-center text-sm font-bold border" style="background: rgba(239, 231, 216, 0.14); color: var(--sand-light); border-color: rgba(239, 231, 216, 0.28);" aria-label="Previous work">&#8592;</button>
+          <button id="work-next" type="button" class="work-nav-btn lg:hidden w-11 h-11 rounded-full flex items-center justify-center text-sm font-bold border" style="background: rgba(239, 231, 216, 0.14); color: var(--sand-light); border-color: rgba(239, 231, 216, 0.28);" aria-label="Next work">&#8594;</button>
+          <button id="work-close" type="button" class="px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-semibold inline-flex items-center gap-1.5 border" style="background: rgba(239, 231, 216, 0.94); color: var(--cobalt); border-color: rgba(239, 231, 216, 0.4);" aria-label="Close breakdown">
+            <span>Close</span>
+            <span>&#10005;</span>
+          </button>
+        </div>
       </div>
 
-      <div id="work-stage-row" class="flex items-center justify-center gap-6">
+      <div id="work-stage-row" class="flex flex-col lg:flex-row items-center justify-center gap-5 lg:gap-6">
         <div id="work-player-shell" class="relative rounded-2xl overflow-hidden flex-shrink-0">
-          <video id="work-video" class="w-full h-full object-cover" playsinline controls></video>
-          <div id="work-yt-wrap" class="w-full h-full hidden relative bg-[#041545]"></div>
+          <video id="work-video" class="absolute inset-0 w-full h-full object-cover" playsinline controls></video>
+          <div id="work-yt-wrap" class="absolute inset-0 w-full h-full hidden bg-[#041545]"></div>
           <a id="work-yt-badge" href="#" target="_blank" rel="noreferrer" class="hidden absolute z-20 left-2.5 bottom-12 px-2.5 py-1 rounded-full font-mono-tech text-[10px] border transition-opacity hover:opacity-100 opacity-90" style="background: rgba(4, 21, 69, 0.88); color: var(--sand-light); border-color: rgba(239, 231, 216, 0.28);">YouTube embed needs http:// &middot; Watch &#8599;</a>
         </div>
 
@@ -1117,24 +1275,53 @@
     }
 
     const heroSection = document.getElementById('hero-section');
+    const reelStage = document.getElementById('reel-stage');
     const track = document.getElementById('marquee-track');
     const wrapper = document.getElementById('marquee-wrapper');
     const portraitImg = document.getElementById('portrait-img');
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileNavPopover = document.getElementById('mobile-nav-popover');
 
     let cardScale = 1.00;
     let verticalY = 91; // Card top sits at 91 + 60 = 151px inside #reel-stage
     let speedPxPerSec = 26;
     let imgHeight = 640;
     let imgOffsetY = 0;
+    let cardGap = 20;
+    let cardTopPad = 60;
+
+    function getHeroMetrics() {
+      const vw = window.innerWidth;
+      if (vw >= 1024) {
+        return { scale: 1.00, top: 91, cardTop: 60, gap: 20, imgH: 640, speed: 26 };
+      }
+      const stageH = reelStage ? (reelStage.clientHeight || 430) : 430;
+      if (vw >= 640) {
+        const imgH = Math.round(stageH * 0.94);
+        const h = Math.round(295 * 0.80);
+        const top = Math.max(16, Math.round((stageH - h) * 0.28) - 36);
+        return { scale: 0.80, top, cardTop: 36, gap: 16, imgH, speed: 24 };
+      }
+      const scale = vw < 380 ? 0.60 : 0.65;
+      const imgH = Math.round(stageH * 0.93);
+      const h = Math.round(295 * scale);
+      const cardTop = 22;
+      const top = Math.max(10, Math.round((stageH - h) * 0.30) - cardTop);
+      return { scale, top, cardTop, gap: 12, imgH, speed: 22 };
+    }
 
     let hovering = false;
     let expandedSourceEl = null;
     let workModalOpen = false;
 
+    function syncBodyScrollLock() {
+      document.body.classList.toggle('modal-open', Boolean(expandedSourceEl || workModalOpen));
+    }
+
     function createReelElement(reel, cardIndex) {
       const slot = document.createElement('div');
       slot.className = 'reel-slot absolute left-0 will-change-transform';
-      slot.style.top = '60px';
+      slot.style.top = cardTopPad + 'px';
       slot.dataset.key = reel.key;
 
       const btn = document.createElement('button');
@@ -1167,8 +1354,8 @@
       btn.appendChild(overlay);
       slot.appendChild(btn);
 
-      btn.addEventListener('mouseenter', () => { hovering = true; });
-      btn.addEventListener('mouseleave', () => { hovering = false; });
+      btn.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hovering = true; });
+      btn.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hovering = false; });
       btn.addEventListener('click', () => expandCardFromCarousel(btn, reel));
       return { slot, btn, vid, posX: 0 };
     }
@@ -1188,12 +1375,13 @@
     function applyCardSizes(initial = false) {
       const w = Math.round(166 * cardScale);
       const h = Math.round(295 * cardScale);
-      const stride = w + 20;
-      track.style.height = (h + 128) + 'px';
+      const stride = w + cardGap;
+      track.style.height = (h + cardTopPad * 2 + 8) + 'px';
 
       if (initial) {
         marqueeItems.forEach((item, i) => {
           item.posX = i * stride - 60;
+          item.slot.style.top = cardTopPad + 'px';
           item.slot.style.width = w + 'px';
           item.slot.style.height = h + 'px';
           item.slot.style.transform = `translate3d(${item.posX}px, 0, 0)`;
@@ -1203,11 +1391,25 @@
         const startX = sorted[0].posX;
         sorted.forEach((item, orderIdx) => {
           item.posX = startX + orderIdx * stride;
+          item.slot.style.top = cardTopPad + 'px';
           item.slot.style.width = w + 'px';
           item.slot.style.height = h + 'px';
           item.slot.style.transform = `translate3d(${item.posX}px, 0, 0)`;
         });
       }
+    }
+
+    function applyHeroLayout(initial = false) {
+      const m = getHeroMetrics();
+      cardScale = m.scale;
+      verticalY = m.top;
+      cardTopPad = m.cardTop;
+      cardGap = m.gap;
+      imgHeight = m.imgH;
+      speedPxPerSec = m.speed;
+      if (wrapper) wrapper.style.top = verticalY + 'px';
+      if (portraitImg) portraitImg.style.height = imgHeight + 'px';
+      applyCardSizes(initial);
     }
 
     function isPageActive() {
@@ -1220,7 +1422,7 @@
       const vw = window.innerWidth;
       const vh = window.innerHeight;
       const wrapRect = wrapper.getBoundingClientRect();
-      const cardsTop = wrapRect.top + 60;
+      const cardsTop = wrapRect.top + cardTopPad;
       const cardsBottom = cardsTop + h;
       const rowVisible = isPageActive() && cardsBottom > 0 && cardsTop < vh && !expandedSourceEl && !workModalOpen;
       marqueeItems.forEach(item => {
@@ -1235,7 +1437,26 @@
       });
     }
 
-    applyCardSizes(true);
+    if (mobileMenuBtn && mobileNavPopover) {
+      if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+        const poly = document.createElement('script');
+        poly.type = 'module';
+        poly.src = 'https://cdn.jsdelivr.net/npm/@oddbird/popover-polyfill@latest/dist/popover.min.js';
+        document.head.appendChild(poly);
+      }
+      mobileNavPopover.addEventListener('toggle', (e) => {
+        mobileMenuBtn.setAttribute('aria-expanded', String(e.newState === 'open'));
+      });
+      mobileNavPopover.querySelectorAll('a[href^="#"]').forEach((link) => {
+        link.addEventListener('click', () => {
+          if (typeof mobileNavPopover.hidePopover === 'function') {
+            try { mobileNavPopover.hidePopover(); } catch (_) {}
+          }
+        });
+      });
+    }
+
+    applyHeroLayout(true);
     window.addEventListener('load', syncVisibleMarqueePlayback);
     window.addEventListener('scroll', syncVisibleMarqueePlayback, { passive: true });
     document.addEventListener('visibilitychange', () => {
@@ -1287,13 +1508,20 @@
     function expandCardFromCarousel(cardEl, reel) {
       if (expandedSourceEl) return;
       expandedSourceEl = cardEl;
+      syncBodyScrollLock();
       syncVisibleMarqueePlayback();
 
       const r = cardEl.getBoundingClientRect();
       cardEl.style.opacity = '0';
 
-      const targetH = Math.min(window.innerHeight * 0.82, 700);
-      const targetW = Math.round(targetH * (9 / 16));
+      const maxW = Math.max(200, window.innerWidth - 28);
+      const maxH = Math.min(window.innerHeight * 0.84, 700);
+      let targetH = maxH;
+      let targetW = Math.round(targetH * (9 / 16));
+      if (targetW > maxW) {
+        targetW = maxW;
+        targetH = Math.round(targetW * (16 / 9));
+      }
       const targetL = Math.round((window.innerWidth - targetW) / 2);
       const targetT = Math.round((window.innerHeight - targetH) / 2);
 
@@ -1353,6 +1581,7 @@
         flipVideo.removeAttribute('src');
         source.style.opacity = '1';
         expandedSourceEl = null;
+        syncBodyScrollLock();
         syncVisibleMarqueePlayback();
         updateGlobe(0.016, true);
       }, 420);
@@ -1374,6 +1603,8 @@
     const workYtBadge = document.getElementById('work-yt-badge');
     const workFramesGrid = document.getElementById('work-frames-grid');
     const workClose = document.getElementById('work-close');
+    const workPrev = document.getElementById('work-prev');
+    const workNext = document.getElementById('work-next');
     const workPaletteMonolith = document.getElementById('work-palette-monolith');
     const workPaletteSvg = document.getElementById('work-palette-svg');
     const workPaletteCallouts = document.getElementById('work-palette-callouts');
@@ -1428,18 +1659,35 @@
       return `${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
     }
 
+    const VERTICAL_BLADE_POLYS = [
+      '0,0 48,0 48,132 0,148',
+      '0,147 48,131 48,272 0,288',
+      '0,287 48,271 48,412 0,428',
+      '0,427 48,411 48,560 0,560',
+    ];
+    const HORIZONTAL_BLADE_POLYS = [
+      '0,0 132,0 148,48 0,48',
+      '147,0 272,0 288,48 131,48',
+      '287,0 412,0 428,48 271,48',
+      '427,0 560,0 560,48 411,48',
+    ];
+
+    function syncPaletteOrientation() {
+      if (!workPaletteSvg || paletteNodes.length === 0) return;
+      const horizontal = window.innerWidth < 1024;
+      workPaletteSvg.setAttribute('viewBox', horizontal ? '0 0 560 48' : '0 0 48 560');
+      const polys = horizontal ? HORIZONTAL_BLADE_POLYS : VERTICAL_BLADE_POLYS;
+      paletteNodes.forEach(({ slice }, idx) => {
+        slice.setAttribute('points', polys[idx]);
+      });
+    }
+
     function ensurePaletteDom() {
       if (paletteNodes.length > 0) return;
       const svgNS = 'http://www.w3.org/2000/svg';
-      const bladePolys = [
-        '0,0 48,0 48,132 0,148',
-        '0,147 48,131 48,272 0,288',
-        '0,287 48,271 48,412 0,428',
-        '0,427 48,411 48,560 0,560',
-      ];
       for (let i = 0; i < 4; i++) {
         const slice = document.createElementNS(svgNS, 'polygon');
-        slice.setAttribute('points', bladePolys[i]);
+        slice.setAttribute('points', VERTICAL_BLADE_POLYS[i]);
         slice.classList.add('work-palette-slice');
         workPaletteSvg.appendChild(slice);
 
@@ -1482,16 +1730,17 @@
           }, 1200);
         };
 
-        slice.addEventListener('mouseenter', () => setHot(true));
-        slice.addEventListener('mouseleave', () => setHot(false));
+        slice.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') setHot(true); });
+        slice.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') setHot(false); });
         slice.addEventListener('click', handleCopy);
-        callout.addEventListener('mouseenter', () => setHot(true));
-        callout.addEventListener('mouseleave', () => setHot(false));
+        callout.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') setHot(true); });
+        callout.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') setHot(false); });
         callout.addEventListener('click', handleCopy);
 
         workPaletteCallouts.appendChild(callout);
         paletteNodes.push({ slice, callout, dot, badge });
       }
+      syncPaletteOrientation();
     }
 
     function applyWorkPalette(reelKey, pulseDir = 0) {
@@ -1574,7 +1823,8 @@
         card.appendChild(sheen);
         card.appendChild(badge);
 
-        card.addEventListener('mousemove', (ev) => {
+        card.addEventListener('pointermove', (ev) => {
+          if (ev.pointerType !== 'mouse') return;
           const r = card.getBoundingClientRect();
           const nx = ((ev.clientX - r.left) / Math.max(1, r.width)) * 2 - 1;
           const ny = ((ev.clientY - r.top) / Math.max(1, r.height)) * 2 - 1;
@@ -1583,7 +1833,7 @@
           card.style.setProperty('--mx', `${Math.round((nx * 0.5 + 0.5) * 100)}%`);
           card.style.setProperty('--my', `${Math.round((ny * 0.5 + 0.5) * 100)}%`);
         });
-        card.addEventListener('mouseleave', () => {
+        card.addEventListener('pointerleave', () => {
           card.style.setProperty('--rx', '0deg');
           card.style.setProperty('--ry', '0deg');
         });
@@ -1596,6 +1846,9 @@
           } else if (isFinite(frame.t)) {
             workVideo.currentTime = frame.t;
             workVideo.play().catch(() => {});
+          }
+          if (window.innerWidth < 1024) {
+            workPlayerShell.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
           }
         });
 
@@ -1679,6 +1932,7 @@
         currentWorkIdx = foundIdx >= 0 ? foundIdx : 0;
       }
 
+      syncBodyScrollLock();
       syncVisibleMarqueePlayback();
 
       const originRect = tileEl && tileEl.getBoundingClientRect ? tileEl.getBoundingClientRect() : null;
@@ -1687,6 +1941,7 @@
       applyWorkPalette(reel.key, 0);
 
       workModal.style.display = 'flex';
+      workModal.scrollTop = 0;
       void workModal.offsetWidth;
       workModal.classList.add('is-open');
 
@@ -1833,13 +2088,14 @@
         workVideo.removeAttribute('src');
         workFramesGrid.innerHTML = '';
         workModalOpen = false;
+        syncBodyScrollLock();
         syncVisibleMarqueePlayback();
         updateGlobe(0.016, true);
       }, 280);
     }
 
     workModal.addEventListener('wheel', (e) => {
-      if (!workModalOpen) return;
+      if (!workModalOpen || window.innerWidth < 1024) return;
       e.preventDefault();
       e.stopPropagation();
       const now = performance.now();
@@ -1852,6 +2108,8 @@
       }
     }, { passive: false });
 
+    if (workPrev) workPrev.addEventListener('click', () => switchWorkTo(currentWorkIdx - 1, -1));
+    if (workNext) workNext.addEventListener('click', () => switchWorkTo(currentWorkIdx + 1, 1));
     workClose.addEventListener('click', closeWorkModal);
     workModal.addEventListener('click', (e) => { if (e.target === workModal) closeWorkModal(); });
     window.addEventListener('keydown', (e) => {
@@ -1868,27 +2126,25 @@
     });
 
     // =========================================================
-    // MINIMUM DESKTOP VIEWPORT GUARD (< 1100 x 640)
+    // RESPONSIVE VIEWPORT ADAPTATION
     // =========================================================
-    const guardEl = document.getElementById('min-viewport-guard');
-    const guardDimsEl = document.getElementById('guard-dims');
     let viewportTooSmall = false;
 
     function updateViewportGuard() {
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      viewportTooSmall = w < 1100 || h < 640;
-      guardEl.classList.toggle('is-blocked', viewportTooSmall);
-      guardDimsEl.textContent = `Current: ${w} × ${h} · Min: 1100 × 640`;
-      if (viewportTooSmall) {
-        marqueeItems.forEach(item => { if (!item.vid.paused) item.vid.pause(); });
-        if (workModalOpen && !workVideo.paused) workVideo.pause();
-        if (workModalOpen) workYtCtrl.pause();
-        if (expandedSourceEl) flipYtCtrl.pause();
-      } else {
-        syncVisibleMarqueePlayback();
-        updateGlobe(0.016, true);
+      viewportTooSmall = false;
+      if (window.innerWidth >= 1024 && mobileNavPopover && typeof mobileNavPopover.hidePopover === 'function') {
+        try {
+          if (mobileNavPopover.matches(':popover-open') || mobileNavPopover.classList.contains(':popover-open')) {
+            mobileNavPopover.hidePopover();
+          }
+        } catch (_) {}
       }
+      applyHeroLayout(false);
+      if (typeof applyGlobeLayout === 'function') applyGlobeLayout();
+      if (typeof applyTestimonialLayout === 'function') applyTestimonialLayout(false);
+      syncPaletteOrientation();
+      syncVisibleMarqueePlayback();
+      if (typeof updateGlobe === 'function') updateGlobe(0.016, true);
     }
     window.addEventListener('resize', updateViewportGuard);
 
@@ -1915,10 +2171,26 @@
 
     const COLS = 7;
     const ROWS = 4;
-    const CELL_X = 335;
-    const CELL_Y = 420;
-    const WORLD_W = COLS * CELL_X; // 2345px wrap
-    const WORLD_H = ROWS * CELL_Y; // 1680px wrap
+    let CELL_X = 335;
+    let CELL_Y = 420;
+    let WORLD_W = COLS * CELL_X; // 2345px wrap
+    let WORLD_H = ROWS * CELL_Y; // 1680px wrap
+    let GLOBE_TILE_W = 180;
+    let GLOBE_SPHERE_SCALE = 0.72;
+
+    function getGlobeMetrics() {
+      const vw = window.innerWidth;
+      if (vw >= 1024) {
+        return { tileW: 180, cellX: 335, cellY: 420, sphereScale: 0.72 };
+      }
+      if (vw >= 640) {
+        return { tileW: 146, cellX: 255, cellY: 325, sphereScale: 0.68 };
+      }
+      if (vw < 380) {
+        return { tileW: 98, cellX: 168, cellY: 220, sphereScale: 0.78 };
+      }
+      return { tileW: 108, cellX: 186, cellY: 240, sphereScale: 0.78 };
+    }
 
     const globeTiles = [];
     const GLOBE_WORK_ORDER = [6, 1, 3, 9, 1, 5, 4, 0, 8, 2, 3, 6, 7, 5, 7, 1, 5, 0, 2, 3, 4, 2, 8, 2, 3, 9, 1, 5];
@@ -1954,15 +2226,32 @@
           openWorkShowcase(tile, reel);
         });
 
-        globeTiles.push({ tile, img, reel, wx, wy });
+        globeTiles.push({ tile, img, reel, r, c, wx, wy });
       }
     }
+
+    function applyGlobeLayout() {
+      const m = getGlobeMetrics();
+      GLOBE_TILE_W = m.tileW;
+      CELL_X = m.cellX;
+      CELL_Y = m.cellY;
+      WORLD_W = COLS * CELL_X;
+      WORLD_H = ROWS * CELL_Y;
+      GLOBE_SPHERE_SCALE = m.sphereScale;
+      globeTiles.forEach((t) => {
+        t.wx = t.c * CELL_X + (t.r % 2 === 1 ? CELL_X * 0.5 : 0);
+        t.wy = t.r * CELL_Y;
+        t.tile.style.width = GLOBE_TILE_W + 'px';
+      });
+    }
+    applyGlobeLayout();
 
     let panX = 120;
     let panY = 80;
     let velX = 0;
     let velY = 0;
     let draggingGlobe = false;
+    let activeGlobePointerId = null;
     let dragStartX = 0;
     let dragStartY = 0;
     let lastDragX = 0;
@@ -1977,7 +2266,7 @@
 
     // Real 3D convex globe projection helper shared by grid canvas + video tiles
     function projectGlobePoint(dx, dy, sw, sh) {
-      const R = Math.max(sw, sh) * 0.72;
+      const R = Math.max(sw, sh) * GLOBE_SPHERE_SCALE;
       const lon = Math.max(-1.32, Math.min(1.32, dx / R));
       const lat = Math.max(-1.18, Math.min(1.18, dy / R));
       const cosLat = Math.cos(lat);
@@ -1999,7 +2288,7 @@
       globeCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
       globeCtx.clearRect(0, 0, sw, sh);
 
-      const gridStep = 135;
+      const gridStep = sw < 640 ? 96 : (sw < 1024 ? 116 : 135);
       const ox = wrapMod(-panX, gridStep);
       const oy = wrapMod(-panY, gridStep);
 
@@ -2084,7 +2373,8 @@
     }
 
     globeStage.addEventListener('pointerdown', (e) => {
-      if (e.button !== 0) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      activeGlobePointerId = e.pointerId;
       draggingGlobe = true;
       dragMovedDist = 0;
       dragStartX = lastDragX = e.clientX;
@@ -2095,16 +2385,18 @@
     });
 
     window.addEventListener('pointermove', (e) => {
-      const rect = globeStage.getBoundingClientRect();
-      if (e.clientY >= rect.top && e.clientY <= rect.bottom) {
-        pointerStageX = e.clientX - rect.left;
-        pointerStageY = e.clientY - rect.top;
-      } else {
-        pointerStageX = -999;
-        pointerStageY = -999;
+      if (e.pointerType === 'mouse') {
+        const rect = globeStage.getBoundingClientRect();
+        if (e.clientY >= rect.top && e.clientY <= rect.bottom) {
+          pointerStageX = e.clientX - rect.left;
+          pointerStageY = e.clientY - rect.top;
+        } else {
+          pointerStageX = -999;
+          pointerStageY = -999;
+        }
       }
 
-      if (!draggingGlobe) return;
+      if (!draggingGlobe || (activeGlobePointerId !== null && e.pointerId !== activeGlobePointerId)) return;
       const ddx = e.clientX - lastDragX;
       const ddy = e.clientY - lastDragY;
       lastDragX = e.clientX;
@@ -2116,12 +2408,18 @@
       velY = -ddy * 18;
     });
 
-    window.addEventListener('pointerup', () => {
+    function endGlobeDrag(e) {
       if (!draggingGlobe) return;
+      if (e && e.pointerId !== undefined && activeGlobePointerId !== null && e.pointerId !== activeGlobePointerId) return;
       draggingGlobe = false;
+      activeGlobePointerId = null;
       globeStage.classList.remove('is-dragging');
       setTimeout(() => { dragMovedDist = 0; }, 40);
-    });
+    }
+
+    window.addEventListener('pointerup', endGlobeDrag);
+    window.addEventListener('pointercancel', endGlobeDrag);
+    window.addEventListener('blur', () => endGlobeDrag());
 
     // Horizontal wheel/trackpad pan (never blocks vertical page scrolling)
     globeStage.addEventListener('wheel', (e) => {
@@ -2139,9 +2437,9 @@
       if (!viewportTooSmall) {
         const w = Math.round(166 * cardScale);
         const h = Math.round(295 * cardScale);
-        const stride = w + 20;
+        const stride = w + cardGap;
         const wrapRect = wrapper.getBoundingClientRect();
-        const heroVisible = isPageActive() && (wrapRect.top + 60 + h) > 0 && (wrapRect.top + 60) < window.innerHeight && !expandedSourceEl && !workModalOpen;
+        const heroVisible = isPageActive() && (wrapRect.top + cardTopPad + h) > 0 && (wrapRect.top + cardTopPad) < window.innerHeight && !expandedSourceEl && !workModalOpen;
 
         if (heroVisible && !hovering && !location.search.includes('static=1')) {
           marqueeItems.forEach(item => { item.posX -= speedPxPerSec * dt; });
@@ -2249,19 +2547,32 @@
 
     const testimonialSection = document.getElementById('testimonials');
     const testimonialTrack = document.getElementById('testimonial-marquee-track');
-    const TESTIMONIAL_CARD_W = 408;
-    const TESTIMONIAL_GAP = 20;
-    const TESTIMONIAL_STRIDE = TESTIMONIAL_CARD_W + TESTIMONIAL_GAP;
+    let TESTIMONIAL_CARD_W = 408;
+    let TESTIMONIAL_CARD_H = 222;
+    let TESTIMONIAL_GAP = 20;
+    let TESTIMONIAL_STRIDE = TESTIMONIAL_CARD_W + TESTIMONIAL_GAP;
     const TESTIMONIAL_SPEED = 32;
     const testimonialItems = [];
     let testimonialHovering = false;
 
+    function getTestimonialMetrics() {
+      const vw = window.innerWidth;
+      if (vw >= 640) {
+        return { cardW: 408, cardH: 222, gap: 20 };
+      }
+      return {
+        cardW: Math.min(326, Math.max(272, vw - 44)),
+        cardH: 242,
+        gap: 14,
+      };
+    }
+
     function createTestimonialCard(data) {
       const slot = document.createElement('article');
       const isCobalt = data.variant === 'cobalt';
-      slot.className = `testimonial-slot ${isCobalt ? 'testimonial-card-cobalt' : 'testimonial-card-sand'} absolute left-0 top-0 rounded-2xl border p-6 flex flex-col justify-between gap-3 will-change-transform`;
+      slot.className = `testimonial-slot ${isCobalt ? 'testimonial-card-cobalt' : 'testimonial-card-sand'} absolute left-0 top-0 rounded-2xl border p-5 sm:p-6 flex flex-col justify-between gap-3 will-change-transform`;
       slot.style.width = TESTIMONIAL_CARD_W + 'px';
-      slot.style.height = '222px';
+      slot.style.height = TESTIMONIAL_CARD_H + 'px';
       slot.style.background = isCobalt ? 'var(--cobalt)' : 'var(--sand-light)';
       slot.style.color = isCobalt ? 'var(--sand-light)' : 'var(--cobalt)';
       slot.style.borderColor = isCobalt ? 'rgba(239, 231, 216, 0.24)' : 'rgba(6, 43, 138, 0.18)';
@@ -2293,9 +2604,37 @@
         </div>
       `;
 
-      slot.addEventListener('mouseenter', () => { testimonialHovering = true; });
-      slot.addEventListener('mouseleave', () => { testimonialHovering = false; });
+      slot.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') testimonialHovering = true; });
+      slot.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') testimonialHovering = false; });
       return { slot, posX: 0 };
+    }
+
+    function applyTestimonialLayout(initial = false) {
+      if (!testimonialTrack || testimonialItems.length === 0) return;
+      const m = getTestimonialMetrics();
+      TESTIMONIAL_CARD_W = m.cardW;
+      TESTIMONIAL_CARD_H = m.cardH;
+      TESTIMONIAL_GAP = m.gap;
+      TESTIMONIAL_STRIDE = TESTIMONIAL_CARD_W + TESTIMONIAL_GAP;
+      testimonialTrack.style.height = (TESTIMONIAL_CARD_H + 2) + 'px';
+
+      if (initial) {
+        testimonialItems.forEach((item, i) => {
+          item.posX = i * TESTIMONIAL_STRIDE - 40;
+          item.slot.style.width = TESTIMONIAL_CARD_W + 'px';
+          item.slot.style.height = TESTIMONIAL_CARD_H + 'px';
+          item.slot.style.transform = `translate3d(${item.posX}px, 0, 0)`;
+        });
+      } else {
+        const sorted = [...testimonialItems].sort((a, b) => a.posX - b.posX);
+        const startX = sorted[0].posX;
+        sorted.forEach((item, orderIdx) => {
+          item.posX = startX + orderIdx * TESTIMONIAL_STRIDE;
+          item.slot.style.width = TESTIMONIAL_CARD_W + 'px';
+          item.slot.style.height = TESTIMONIAL_CARD_H + 'px';
+          item.slot.style.transform = `translate3d(${item.posX}px, 0, 0)`;
+        });
+      }
     }
 
     for (let copy = 0; copy < 2; copy++) {
@@ -2306,10 +2645,7 @@
       });
     }
 
-    testimonialItems.forEach((item, i) => {
-      item.posX = i * TESTIMONIAL_STRIDE - 40;
-      item.slot.style.transform = `translate3d(${item.posX}px, 0, 0)`;
-    });
+    applyTestimonialLayout(true);
 
     function updateTestimonialMarquee(dt) {
       if (!testimonialSection || testimonialItems.length === 0) return;
